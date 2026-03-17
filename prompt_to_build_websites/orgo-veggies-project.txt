@@ -1,0 +1,221 @@
+Build a **production-ready Organic Vegetables Multi-Vendor E-Commerce Platform**.
+
+Tech Stack:
+
+Frontend:
+* HTML
+* CSS
+* Bootstrap 5
+* JavaScript
+* AJAX
+* Nginx
+
+Backend:
+* Django (REST APIs)
+* Django REST Framework
+
+Database:
+* MySQL
+
+Infrastructure:
+* Docker (3 containers)
+* AWS EC2
+* AWS EKS (Kubernetes)
+* AWS S3 (static files)
+* AWS CloudWatch (logging & monitoring)
+* Ubuntu Linux
+
+Architecture Requirements:
+
+1. Project must follow **microservice style separation**
+   * frontend
+   * backend
+   * database
+
+2. Folder Structure:
+
+root/
+│
+├── frontend/
+│   ├── nginx.conf
+│   ├── Dockerfile
+│   ├── static/
+│   ├── templates/
+│   ├── js/
+│   ├── css/
+│   └── index.html
+│
+├── backend/
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   ├── manage.py
+│   ├── config/
+│   ├── users/
+│   ├── products/
+│   ├── orders/
+│   ├── cart/
+│   └── api/
+│
+├── database/
+│   ├── init.sql
+│   └── schema.sql
+│
+├── docker-compose.yml
+│
+├── kubernetes/
+│   ├── frontend-deployment.yaml
+│   ├── backend-deployment.yaml
+│   ├── mysql-deployment.yaml
+│
+└── docs/
+├── architecture.md
+├── setup-guide.md
+├── developer-guide.md
+└── deployment-guide.md
+
+3. System Features
+
+Users:
+* Visitor
+* Buyer
+* Seller
+
+RBAC:
+Implement Role Based Access Control using Django decorators.
+
+Core Modules:
+
+Authentication
+* Signup
+* Login
+* JWT authentication
+
+Products
+* Seller can add/update/delete products
+
+Marketplace
+* Buyers browse products
+
+Cart
+* Server-side persistent cart
+
+Orders
+* Place order
+* Order history
+
+Inventory
+* Real-time stock validation
+* Atomic transactions
+
+4. Database Schema
+
+Use normalized MySQL schema with entities:
+
+Users
+Roles
+Products
+Categories
+Orders
+OrderItems
+Cart
+CartItems
+
+5. Frontend Requirements
+
+Use Bootstrap grid system.
+
+Pages:
+
+Home
+Products
+Product Details
+Cart
+Checkout
+Login
+Register
+Seller Dashboard
+
+Use AJAX for:
+* Add to cart
+* Remove cart item
+* Live stock validation
+* Product filtering
+
+6. Backend API
+
+Create REST APIs:
+
+POST /api/auth/register
+POST /api/auth/login
+GET /api/products
+POST /api/products
+POST /api/cart/add
+POST /api/order/place
+
+7. Security
+
+* Password hashing
+* Input sanitization
+* JWT authentication
+* CSRF protection
+
+8. Docker Architecture
+
+Container 1:
+Frontend + Nginx
+
+Container 2:
+Django backend
+
+Container 3:
+MySQL database
+
+Provide Dockerfiles for each service.
+
+9. Nginx Reverse Proxy
+
+Configure Nginx to:
+* serve frontend
+* proxy API requests to backend
+* serve static files
+
+10. Deployment
+
+Provide step-by-step guide for deploying on AWS:
+
+EC2
+EKS
+S3
+CloudWatch
+
+11. Documentation
+
+Create full documentation including:
+
+README.md
+Architecture explanation
+Setup guide
+Docker instructions
+Deployment guide
+API documentation
+
+12. Code Quality
+
+Requirements:
+* clean modular code
+* comments for readability
+* logging
+* debugging friendly
+* environment variables (.env)
+
+13. Output Requirements
+
+Provide:
+* full project code
+* folder structure
+* docker configuration
+* database schema
+* documentation
+* deployment guide
+
+Follow Clean Architecture and Django best practices.
